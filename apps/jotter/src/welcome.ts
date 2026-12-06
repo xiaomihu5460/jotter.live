@@ -14,7 +14,7 @@ const WELCOME_NOTE = `# 欢迎使用 Jotter 中文版
 
 ## Markdown 格式示例
 
-**粗体**、*斜体*、~~删除线~~、`行内代码`、==高亮==
+**粗体**、*斜体*、~~删除线~~、**行内代码**、==高亮==
 
 ### 清单
 
@@ -24,11 +24,11 @@ const WELCOME_NOTE = `# 欢迎使用 Jotter 中文版
 
 ### 代码块
 
-```javascript
+~~~javascript
 function hello(name) {
-  return `你好，${name}！`;
+  return "你好，" + name + "！";
 }
-```
+~~~
 
 ### 数学公式
 
@@ -57,7 +57,6 @@ $$
 笔记和附件保存在本机浏览器的 IndexedDB 与 OPFS 中。若清除浏览器网站数据或浏览器配置文件损坏，可能导致笔记丢失。请定期使用「设置 → 数据 → 导出全部笔记」保存 ZIP 备份。
 
 **重要：** 本中文版不启用 Google Drive 同步、账号登录或云端数据库。导出的 ZIP 文件请保存到 Windows 电脑中安全的位置。
-
 `;
 
 /** Create a small PNG image (blue gradient square with "J") */
