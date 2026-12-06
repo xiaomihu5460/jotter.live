@@ -8,7 +8,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
   <title>Jotter 中文版 — 私人本地笔记</title>
-  <meta name="description" content="Jotter is a free, offline-first notepad that lives in your browser. Markdown editing, file attachments, no accounts, no servers. Your notes stay yours." />
+  <meta name="description" content="Jotter 简体中文版：本地笔记、Markdown 编辑、附件管理与 ZIP 备份。 Your notes stay yours." />
   <meta name="keywords" content="notepad, notes, markdown, offline, browser, private, no account, free, PWA, jotter, quick notes, brain dump" />
   <meta name="author" content="Jotter" />
   <meta name="robots" content="index, follow" />
@@ -183,9 +183,7 @@
       <button class="landing-cta" id="landing-cta">打开笔记本</button>
 
       <p class="landing-privacy">
-        Jotter is a free notepad that runs in your browser. Write in markdown, attach files,
-        and optionally sync via Google Drive. Everything stays on your device — no accounts,
-        no servers, no tracking. <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms</a>
+        这是一个在浏览器中运行的本地笔记本。笔记与附件仅保存在当前浏览器，不启用账号、云端数据库或同步。
       </p>
 
       <button class="landing-about-toggle" id="landing-about-btn" onclick="this.classList.toggle('open');document.getElementById('landing-about').classList.toggle('open')">
@@ -195,13 +193,12 @@
 
     <!-- Collapsible details — hidden by default, visible to crawlers -->
     <section class="landing-about" id="landing-about">
-      <h2>Privacy first</h2>
+      <h2>隐私优先</h2>
       <p>
-        Jotter stores everything locally in your browser using IndexedDB and OPFS.
-        Your notes never leave your device. No accounts, no analytics, no cookies, no servers.
+        Jotter 使用浏览器 IndexedDB 和 OPFS 在本机保存笔记与附件。内容不会上传到云端，不需要注册账号。
       </p>
 
-      <h2>Features</h2>
+      <h2>功能介绍</h2>
       <ul>
         <li>Rich markdown editor with live preview — headings, bold, italic, lists, checklists, tables</li>
         <li>Syntax-highlighted code blocks with language labels and copy button</li>
@@ -214,15 +211,15 @@
         <li>Export and import your full workspace as ZIP (notes, files, and settings)</li>
         <li>Formatting toolbar with keyboard shortcuts</li>
         <li>Configurable settings — theme, font size, line height, content width, trash retention</li>
-        <li>Sync across devices via Google Drive — direct connection, we never see your data</li>
+        <li>本地 ZIP 备份与恢复，不启用云同步</li>
         <li>Install as a PWA — works completely offline after first visit</li>
         <li>Light and dark theme with adaptive syntax highlighting</li>
       </ul>
 
-      <h2>Free and open source</h2>
+      <h2>免费开源</h2>
       <p>
         No premium tier, no feature gates, no ads. Built as a Progressive Web App
-        that works across all modern browsers and devices. Source code available on
+        that works across all modern browsers and devices. 源代码位于
         <a href="https://github.com/cankoe/jotter.live" target="_blank" rel="noopener">GitHub</a>.
       </p>
     </section>
