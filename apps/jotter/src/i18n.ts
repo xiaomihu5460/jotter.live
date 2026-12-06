@@ -154,10 +154,10 @@ function scan(root: ParentNode): void {
     const key = raw.trim();
     let translated = t.get(key);
     if (!translated) {
-      const selected = key.match(/^(\\d+) selected$/);
-      const minutes = key.match(/^(\\d+)m ago$/);
-      const hours = key.match(/^(\\d+)h ago$/);
-      const days = key.match(/^(\\d+)d ago$/);
+      const selected = key.match(/^(\d+) selected$/);
+      const minutes = key.match(/^(\d+)m ago$/);
+      const hours = key.match(/^(\d+)h ago$/);
+      const days = key.match(/^(\d+)d ago$/);
       if (selected) translated = `已选择 ${selected[1]} 项`;
       else if (minutes) translated = `${minutes[1]} 分钟前`;
       else if (hours) translated = `${hours[1]} 小时前`;
