@@ -196,8 +196,8 @@ export class EditorPane {
     this.editorWrap.className = "editor-wrap";
     this.previewWrap = document.createElement("article");
     this.previewWrap.className = "editor-preview hidden";
-    editBtn.addEventListener("click", () => { this.previewMode = false; this.editorWrap.classList.remove("hidden"); this.previewWrap.classList.add("hidden"); toolbar.classList.remove("hidden"); editBtn.classList.add("active"); previewBtn.classList.remove("active"); this.editor?.focus(); });
-    previewBtn.addEventListener("click", () => { this.previewMode = true; this.refreshPreview(); this.editorWrap.classList.add("hidden"); this.previewWrap.classList.remove("hidden"); toolbar.classList.add("hidden"); previewBtn.classList.add("active"); editBtn.classList.remove("active"); });
+    editBtn.addEventListener("click", () => { this.previewMode = false; this.editorWrap.classList.remove("hidden"); this.previewWrap.classList.add("hidden"); editBtn.classList.add("active"); previewBtn.classList.remove("active"); this.editor?.focus(); });
+    previewBtn.addEventListener("click", () => { this.previewMode = true; this.refreshPreview(); this.editorWrap.classList.add("hidden"); this.previewWrap.classList.remove("hidden"); previewBtn.classList.add("active"); editBtn.classList.remove("active"); });
 
     this.el.append(toolbar, controls, this.editorWrap, this.previewWrap);
 
