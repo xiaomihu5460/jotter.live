@@ -4,6 +4,7 @@ import path from "path";
 
 export default defineConfig({
   root: ".",
+  base: "/jotter.live/",
   server: {
     headers: {
       "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
@@ -19,33 +20,33 @@ export default defineConfig({
       registerType: "prompt",
       includeAssets: ["icons/*.png"],
       manifest: {
-        name: "Jotter",
+        name: "Jotter 中文版",
         short_name: "Jotter",
-        description: "Your quick notepad. Offline. Private. Yours. Write in markdown, attach files, sync via Google Drive.",
+        description: "简体中文本地笔记本，支持 Markdown、附件和 ZIP 备份。",
         theme_color: "#ffffff",
         background_color: "#ffffff",
         display: "standalone",
         display_override: ["standalone", "window-controls-overlay"],
         orientation: "any",
-        start_url: "/",
-        id: "/",
+        start_url: "./",
+        id: "./",
         dir: "ltr",
-        lang: "en",
+        lang: "zh-CN",
         categories: ["productivity", "utilities"],
         prefer_related_applications: false,
         icons: [
-          { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: "icons/icon-192.png", sizes: "192x192", type: "image/png" },
+          { src: "icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
           { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
         screenshots: [
-          { src: "/og-image.png", sizes: "1200x630", type: "image/png", label: "Jotter notepad with markdown editor" },
+          { src: "og-image.png", sizes: "1200x630", type: "image/png", label: "Jotter notepad with markdown editor" },
         ],
         shortcuts: [
           {
             name: "New Note",
             short_name: "New",
-            url: "/",
+            url: "./",
             icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }],
           },
         ],
