@@ -113,6 +113,8 @@ export interface SettingsValues {
   trashRetentionDays: number;
   showToolbar: boolean;
   autoSync: boolean;
+  accentTheme: "red" | "orange" | "yellow" | "green" | "cyan" | "blue" | "purple";
+  panelOpacity: number;
 }
 
 const DEFAULTS: SettingsValues = {
@@ -122,7 +124,9 @@ const DEFAULTS: SettingsValues = {
   editorMaxWidth: 720,
   trashRetentionDays: 30,
   showToolbar: true,
-  autoSync: true,
+  autoSync: false,
+  accentTheme: "blue",
+  panelOpacity: 88,
 };
 
 const STORAGE_KEY = "jotter-settings";
@@ -158,6 +162,9 @@ export function applySettings(settings: SettingsValues): void {
   if (settings.theme !== "system") {
     root.setAttribute("data-theme", settings.theme);
   }
+
+  root.setAttribute("data-accent", settings.accentTheme || "blue");
+  root.style.setProperty("--panel-opacity", String((settings.panelOpacity ?? 88) / 100));
 
   // Editor styles
   root.style.setProperty("--editor-font-size", `${settings.editorFontSize}px`);
@@ -239,6 +246,8 @@ export class SettingsPanel {
       { value: "dark", label: "Dark" },
     ]));
 
+    body.appendChild(this.accentThemeRow());
+    body.appendChild(this.rangeRow("面板背景透明度", "panelOpacity", 65, 100, 1, "%"));
     body.appendChild(this.toggleRow("Show formatting toolbar", "showToolbar"));
 
     // -- Editor --
@@ -258,9 +267,7 @@ export class SettingsPanel {
       { value: "0", label: "Never auto-delete" },
     ]));
 
-    // -- Sync --
-    body.appendChild(this.sectionHeader("Sync"));
-    body.appendChild(this.syncSection());
+    // Cloud sync is intentionally omitted in this local-only edition.
 
     // -- Data --
     body.appendChild(this.sectionHeader("Data"));
@@ -320,19 +327,44 @@ export class SettingsPanel {
       }
     }
 
-    // -- Support --
-    body.appendChild(this.sectionHeader("Support"));
-    body.appendChild(this.linkRow("Report a bug", "https://github.com/cankoe/jotter.live/issues"));
-    body.appendChild(this.emailRow("Feature request", "dev@jotter.live"));
-    body.appendChild(this.coffeeRow());
-
-    // -- Legal --
-    body.appendChild(this.sectionHeader("Legal"));
-    const baseUrl = Capacitor.isNativePlatform() ? "https://jotter.live" : "";
-    body.appendChild(this.linkRow("Privacy Policy", `${baseUrl}/privacy`));
-    body.appendChild(this.linkRow("Terms of Service", `${baseUrl}/terms`));
+    // Local-only edition: no external account, sync, or third-party service.
 
     this.panelEl.append(header, body);
+  }
+
+  private accentThemeRow(): HTMLElement {
+    const row = document.createElement("div");
+    row.className = "settings-row settings-row-range";
+    const top = document.createElement("div");
+    top.className = "settings-row-top";
+    const label = document.createElement("span");
+    label.textContent = "主题强调色";
+    const current = document.createElement("span");
+    current.className = "settings-muted";
+    const names: Record<string, string> = { red: "玫瑰红", orange: "琥珀橙", yellow: "香槟金", green: "鼠尾草绿", cyan: "湖水青", blue: "雾霾蓝", purple: "薰衣草紫" };
+    current.textContent = names[this.settings.accentTheme || "blue"];
+    top.append(label, current);
+    const palette = document.createElement("div");
+    palette.className = "accent-palette";
+    const colors: Record<string, string> = { red: "#B86A70", orange: "#C58A58", yellow: "#B49A50", green: "#6F987D", cyan: "#5E9BA0", blue: "#6D88B5", purple: "#9278AD" };
+    for (const key of Object.keys(colors)) {
+      const swatch = document.createElement("button");
+      swatch.type = "button";
+      swatch.className = "accent-swatch";
+      swatch.style.setProperty("--swatch", colors[key]);
+      swatch.title = names[key];
+      swatch.setAttribute("aria-label", names[key]);
+      swatch.setAttribute("aria-pressed", String((this.settings.accentTheme || "blue") === key));
+      swatch.addEventListener("click", () => {
+        this.settings.accentTheme = key as SettingsValues["accentTheme"];
+        current.textContent = names[key];
+        palette.querySelectorAll("button").forEach((el) => el.setAttribute("aria-pressed", String(el === swatch)));
+        this.save();
+      });
+      palette.appendChild(swatch);
+    }
+    row.append(top, palette);
+    return row;
   }
 
   private linkRow(label: string, href: string): HTMLElement {
