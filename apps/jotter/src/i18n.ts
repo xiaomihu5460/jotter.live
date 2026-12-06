@@ -118,16 +118,51 @@ const t = new Map<string, string>([
   ["Add Files", "添加附件"],
   ["No matching files", "没有找到匹配的附件"]
 ]);
+
+// Landing page and additional action labels
+const more: [string, string][] = [
+  ["Privacy first", "隐私优先"], ["Features", "功能介绍"], ["Free and open source", "免费开源"],
+  ["Rich markdown editor with live preview — headings, bold, italic, lists, checklists, tables", "支持实时预览的 Markdown 编辑器，包含标题、粗体、斜体、列表、任务清单和表格"],
+  ["Syntax-highlighted code blocks with language labels and copy button", "支持语法高亮的代码块，可显示语言并一键复制"],
+  ["LaTeX math rendering (inline and block) via KaTeX", "使用 KaTeX 渲染行内与独立 LaTeX 数学公式"],
+  ["Mermaid diagrams — flowcharts, sequence diagrams, and more", "支持 Mermaid 流程图、时序图等图表"],
+  ["Paste, drag-drop, or upload images and any file type", "可粘贴、拖放或上传图片及各类文件"],
+  ["Emoji shortcodes, footnotes, callouts, definition lists", "支持 Emoji 简码、脚注、提示框和定义列表"],
+  ["Instant full-text search across all notes with hashtag autocomplete", "全文搜索所有笔记，并支持标签自动补全"],
+  ["Three-pane layout — notes sidebar, editor, and files panel — all resizable", "三栏布局：笔记侧栏、编辑区和附件面板，宽度均可调整"],
+  ["Export and import your full workspace as ZIP (notes, files, and settings)", "以 ZIP 格式导入或导出全部笔记、附件和设置"],
+  ["Formatting toolbar with keyboard shortcuts", "格式工具栏与快捷键"],
+  ["Configurable settings — theme, font size, line height, content width, trash retention", "可设置主题、字号、行距、内容宽度和回收站保留时间"],
+  ["Install as a PWA — works completely offline after first visit", "首次访问后可离线使用"],
+  ["Light and dark theme with adaptive syntax highlighting", "浅色与深色模式，并适配代码高亮"],
+  ["Jotter stores everything locally in your browser using IndexedDB and OPFS.", "Jotter 使用浏览器 IndexedDB 和 OPFS 在本机保存所有内容。"],
+  ["Your notes never leave your device. No accounts, no analytics, no cookies, no servers.", "笔记不会离开你的设备，无需账号，不使用分析追踪、Cookie 或笔记服务器。"],
+  ["No premium tier, no feature gates, no ads. Built as a Progressive Web App", "免费使用，无付费功能限制或广告。采用渐进式网页应用技术。"],
+  ["This will permanently delete ALL notes, files, settings, and Drive connection. This cannot be undone. Continue?", "这将永久删除全部笔记、附件和设置，且无法撤销。确定继续吗？"],
+  ["Google Drive sync — click to sync now", "Google Drive 同步（本版本已停用）"],
+  ["Search files...", "搜索附件…"], ["No files yet", "还没有附件"], ["No matching files", "没有找到匹配的附件"]
+];
+for (const [from, to] of more) t.set(from, to);
 function scan(root: ParentNode): void {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes: Text[] = [];
   while (walker.nextNode()) nodes.push(walker.currentNode as Text);
   for (const node of nodes) {
     const parent = node.parentElement;
-    if (!parent || parent.closest("input,textarea,.cm-editor,.cm-content,.cm-line,code,pre,script,style")) continue;
+    if (!parent || parent.closest("input,textarea,.cm-editor,.cm-content,.cm-line,.note-item-title,.note-item-preview,.attachment-thumb-label,code,pre,script,style")) continue;
     const raw = node.nodeValue || "";
     const key = raw.trim();
-    const translated = t.get(key);
+    let translated = t.get(key);
+    if (!translated) {
+      const selected = key.match(/^(\\d+) selected$/);
+      const minutes = key.match(/^(\\d+)m ago$/);
+      const hours = key.match(/^(\\d+)h ago$/);
+      const days = key.match(/^(\\d+)d ago$/);
+      if (selected) translated = `已选择 ${selected[1]} 项`;
+      else if (minutes) translated = `${minutes[1]} 分钟前`;
+      else if (hours) translated = `${hours[1]} 小时前`;
+      else if (days) translated = `${days[1]} 天前`;
+    }
     if (translated) node.nodeValue = raw.replace(key, translated);
   }
   if (root instanceof Element) {
