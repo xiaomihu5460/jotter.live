@@ -37,7 +37,7 @@ export default defineConfig({
         icons: [
           { src: "icons/icon-192.png", sizes: "192x192", type: "image/png" },
           { src: "icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-          { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+          { src: "icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
         screenshots: [
           { src: "og-image.png", sizes: "1200x630", type: "image/png", label: "Jotter notepad with markdown editor" },
@@ -47,11 +47,11 @@ export default defineConfig({
             name: "New Note",
             short_name: "New",
             url: "./",
-            icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }],
+            icons: [{ src: "icons/icon-192.png", sizes: "192x192" }],
           },
         ],
         note_taking: {
-          new_note_url: "/",
+          new_note_url: "./",
         },
         launch_handler: {
           client_mode: "focus-existing",
