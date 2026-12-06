@@ -120,6 +120,17 @@ const t = new Map<string, string>([
 ]);
 
 // Landing page and additional action labels
+const extraLabels: [string, string][] = [
+  ["Move to Trash", "移至回收站"], ["Restore", "恢复"], ["Delete Forever", "永久删除"],
+  ["Upload local data to Drive", "上传本地数据到云端"], ["Already up to date", "已经是最新版本"],
+  ["Import failed", "导入失败"], ["Import failed:", "导入失败："], ["Exported", "已导出"],
+  ["No notes to export", "没有可导出的笔记"], ["No matching files", "没有找到匹配的附件"],
+  ["Click to upload", "点击上传"], ["Add Files", "添加附件"], ["Delete", "删除"],
+  ["Files", "附件"], ["Open Jotter", "打开笔记本"], ["New Note", "新建笔记"],
+  ["The note is empty", "笔记内容为空"], ["Untitled", "无标题"]
+];
+for (const [from, to] of extraLabels) t.set(from, to);
+
 const more: [string, string][] = [
   ["Privacy first", "隐私优先"], ["Features", "功能介绍"], ["Free and open source", "免费开源"],
   ["Rich markdown editor with live preview — headings, bold, italic, lists, checklists, tables", "支持实时预览的 Markdown 编辑器，包含标题、粗体、斜体、列表、任务清单和表格"],
