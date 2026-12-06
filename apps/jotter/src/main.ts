@@ -3,6 +3,8 @@ import "./styles/layout.css";
 import "./styles/landing.css";
 import "./styles/settings.css";
 import "./styles/native.css";
+import "./styles/chinese-macos.css";
+import { installChineseLocalization } from "./i18n";
 import "katex/dist/katex.min.css";
 import { App } from "./components/App";
 import { Capacitor } from "@capacitor/core";
@@ -21,6 +23,8 @@ if (Capacitor.isNativePlatform()) {
     if (e.touches.length > 1) e.preventDefault();
   }, { passive: false });
 }
+
+installChineseLocalization();
 
 const root = document.getElementById("app")!
 const app = new App(root);
