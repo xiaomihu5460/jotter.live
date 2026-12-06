@@ -75,3 +75,33 @@ html[data-theme="dark"] .editor-view-controls{background:rgba(29,32,39,.94);bord
 html[data-theme="dark"] .editor-mode-btn.active{background:rgba(255,255,255,.12);color:#edf0f5}
 html[data-theme="dark"] .editor-preview{color:#e2e6ed}
 html[data-theme="dark"] .editor-preview h1,html[data-theme="dark"] .editor-preview h2,html[data-theme="dark"] .editor-preview h3,html[data-theme="dark"] .editor-preview h4{color:#f0f2f6}
+
+
+/* Preview refinement: preserve toolbar geometry and use the app's real theme tokens */
+.editor-toolbar,
+.editor-view-controls{
+  background:rgba(249,250,253,var(--panel-opacity,.88)) !important;
+  color:var(--text) !important;
+  border-color:var(--border) !important;
+}
+.editor-toolbar{flex-shrink:0;min-height:52px}
+.editor-view-controls{flex-shrink:0}
+.editor-pane{background:var(--bg-secondary,#f7f8fa)!important}
+.editor-preview{
+  color:var(--text,#303944)!important;
+  background:transparent!important;
+}
+.editor-preview h1,
+.editor-preview h2,
+.editor-preview h3,
+.editor-preview h4{color:var(--text)!important}
+.editor-preview .preview-empty{color:var(--text-secondary)!important}
+.editor-preview p,
+.editor-preview li,
+.editor-preview blockquote{color:var(--text)!important}
+html[data-theme="dark"] .editor-toolbar,
+html[data-theme="dark"] .editor-view-controls{
+  background:rgba(35,39,48,var(--panel-opacity,.88)) !important;
+  color:var(--text)!important;
+}
+html[data-theme="dark"] .editor-pane{background:var(--bg-secondary,#252a33)!important}
