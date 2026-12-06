@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, viewport-fit=cover" />
@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
-  <title>Jotter — Your quick notepad. Offline. Private. Yours.</title>
+  <title>Jotter 中文版 — 私人本地笔记</title>
   <meta name="description" content="Jotter is a free, offline-first notepad that lives in your browser. Markdown editing, file attachments, no accounts, no servers. Your notes stay yours." />
   <meta name="keywords" content="notepad, notes, markdown, offline, browser, private, no account, free, PWA, jotter, quick notes, brain dump" />
   <meta name="author" content="Jotter" />
@@ -36,11 +36,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet" /></noscript>
+
+
   <style>
     /* Inline critical landing styles so content is visible before JS loads */
     :root {
@@ -169,21 +166,21 @@
       <h1 class="landing-title">Jotter</h1>
 
       <p class="landing-tagline">
-        Your quick notepad.<br>
-        Offline. Private. Yours.
+        轻便的个人笔记本。<br>
+        离线使用 · 私密保存 · 完全属于你
       </p>
 
       <nav class="landing-features" aria-label="Key features">
         <span class="landing-feature">Markdown</span>
         <span class="landing-feature-dot" aria-hidden="true">&middot;</span>
-        <span class="landing-feature">Files &amp; Images</span>
+        <span class="landing-feature">文件与图片</span>
         <span class="landing-feature-dot" aria-hidden="true">&middot;</span>
-        <span class="landing-feature">Works Offline</span>
+        <span class="landing-feature">支持离线</span>
         <span class="landing-feature-dot" aria-hidden="true">&middot;</span>
-        <span class="landing-feature">No Account</span>
+        <span class="landing-feature">无需账号</span>
       </nav>
 
-      <button class="landing-cta" id="landing-cta">Open Jotter</button>
+      <button class="landing-cta" id="landing-cta">打开笔记本</button>
 
       <p class="landing-privacy">
         Jotter is a free notepad that runs in your browser. Write in markdown, attach files,
@@ -192,7 +189,7 @@
       </p>
 
       <button class="landing-about-toggle" id="landing-about-btn" onclick="this.classList.toggle('open');document.getElementById('landing-about').classList.toggle('open')">
-        Learn more <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="2,4 6,8 10,4"/></svg>
+        了解更多 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="2,4 6,8 10,4"/></svg>
       </button>
     </article>
 
