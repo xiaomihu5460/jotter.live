@@ -90,23 +90,7 @@ function createSampleImage(): Blob {
 
 /** Create a sample text file */
 function createSampleFile(): Blob {
-  const text = `Jotter — Quick Notepad
-======================
-
-This is a sample file stored in Jotter.
-
-Your files are stored locally in your browser using the
-Origin Private File System (OPFS). They never leave your device.
-
-You can attach any file type: images, PDFs, documents,
-spreadsheets, and more. Drag-drop them onto the editor
-or use the + button in the Files panel.
-
-To export everything, press Cmd/Ctrl + Shift + E or
-go to Settings > Data > Export workspace.
-
-Happy jotting!
-`;
+  const text = "Jotter 中文版 — 本地笔记示例\n==========================\n\n这是保存在 Jotter 附件面板中的示例文本文件。\n\n你的笔记和附件保存在当前浏览器本机：\n- 笔记：IndexedDB\n- 图片与文件：Origin Private File System（OPFS）\n\n可以添加图片、PDF、文档、表格等常见文件。\n将文件拖放到编辑器，或在附件面板中点击「添加附件」。\n\n定期导出 ZIP 备份：\n点击「设置」→「数据」→「导出全部笔记」。\n\n请注意：清除浏览器网站数据可能导致笔记和附件丢失。\n本版本不启用云端同步或账号登录。\n";
   return new Blob([text], { type: "text/plain" });
 }
 
