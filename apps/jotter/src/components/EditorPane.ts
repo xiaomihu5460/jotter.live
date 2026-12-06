@@ -1,5 +1,6 @@
 import { JotterEditor } from "../editor/JotterEditor";
 import type { ImageStore } from "../storage/images";
+import { loadSettings, saveSettings, applySettings, type SettingsValues } from "./Settings";
 
 export interface EditorPaneOptions {
   onChange: (content: string) => void;
@@ -101,9 +102,41 @@ const TOOLBAR_ITEMS: (ToolbarAction | typeof SEPARATOR)[] = [
   },
 ];
 
+function escapeHtml(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/\'/g, "&#39;");
+}
+function renderInlineMarkdown(value: string): string {
+  let html = escapeHtml(value);
+  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+  html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/~~(.+?)~~/g, "<del>$1</del>");
+  html = html.replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+  html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  return html;
+}
+function renderMarkdownPreview(markdown: string): string {
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  const out: string[] = []; let inCode = false; let code: string[] = []; let list: "ul" | "ol" | null = null; let quote: string[] = [];
+  const closeList = () => { if (list) { out.push(list === "ul" ? "</ul>" : "</ol>"); list = null; } };
+  const closeQuote = () => { if (quote.length) { out.push("<blockquote>" + quote.map(x => "<p>" + renderInlineMarkdown(x) + "</p>").join("") + "</blockquote>"); quote = []; } };
+  for (const line of lines) {
+    if (/^~~~|^```/.test(line)) { closeList(); closeQuote(); if (inCode) { out.push("<pre><code>" + escapeHtml(code.join("\n")) + "</code></pre>"); code = []; inCode = false; } else inCode = true; continue; }
+    if (inCode) { code.push(line); continue; }
+    const heading = line.match(/^(#{1,6})\s+(.+)$/);
+    if (heading) { closeList(); closeQuote(); const n = heading[1].length; out.push("<h" + n + ">" + renderInlineMarkdown(heading[2]) + "</h" + n + ">"); continue; }
+    const q = line.match(/^>\s?(.*)$/); if (q) { closeList(); quote.push(q[1]); continue; } closeQuote();
+    const task = line.match(/^\s*[-*+]\s+\[([ xX])\]\s+(.*)$/); const bullet = line.match(/^\s*[-*+]\s+(.*)$/); const number = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    if (task || bullet || number) { const next = number ? "ol" : "ul"; if (list !== next) { closeList(); list = next; out.push(next === "ul" ? "<ul>" : "<ol>"); } if (task) out.push("<li><input type=\"checkbox\" disabled " + (task[1].toLowerCase() === "x" ? "checked" : "") + "> " + renderInlineMarkdown(task[2]) + "</li>"); else out.push("<li>" + renderInlineMarkdown((bullet || number)![1]) + "</li>"); continue; }
+    closeList(); if (!line.trim()) continue; if (/^\s*([-*_]\s*){3,}$/.test(line)) { out.push("<hr>"); continue; } out.push("<p>" + renderInlineMarkdown(line) + "</p>");
+  }
+  if (inCode) out.push("<pre><code>" + escapeHtml(code.join("\n")) + "</code></pre>"); closeList(); closeQuote();
+  return out.join("\n") || '<p class="preview-empty">还没有内容，开始写点什么吧…</p>';
+}
 export class EditorPane {
   readonly el: HTMLElement;
   private editorWrap: HTMLElement;
+  private previewWrap: HTMLElement;
+  private previewMode = false;
   private editor: JotterEditor | null = null;
   private options: EditorPaneOptions;
 
@@ -137,11 +170,36 @@ export class EditorPane {
       toolbar.appendChild(btn);
     }
 
-    // Editor container
+    // Edit / preview controls and quick accent palette
+    const controls = document.createElement("div");
+    controls.className = "editor-view-controls";
+    const editBtn = document.createElement("button");
+    editBtn.type = "button"; editBtn.className = "editor-mode-btn active"; editBtn.textContent = "编辑";
+    const previewBtn = document.createElement("button");
+    previewBtn.type = "button"; previewBtn.className = "editor-mode-btn"; previewBtn.textContent = "预览";
+    const modeGroup = document.createElement("div"); modeGroup.className = "editor-mode-group"; modeGroup.append(editBtn, previewBtn);
+    const palette = document.createElement("div"); palette.className = "editor-quick-palette"; palette.setAttribute("aria-label", "主题颜色");
+    const colors: {key: SettingsValues["accentTheme"]; color: string; name: string}[] = [
+      {key:"red",color:"#B86A70",name:"红色"},{key:"orange",color:"#C58A58",name:"橙色"},{key:"yellow",color:"#B49A50",name:"黄色"},{key:"green",color:"#6F987D",name:"绿色"},{key:"cyan",color:"#5E9BA0",name:"青色"},{key:"blue",color:"#6D88B5",name:"蓝色"},{key:"purple",color:"#9278AD",name:"紫色"}
+    ];
+    const updatePalette = () => palette.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-color") === loadSettings().accentTheme)));
+    for (const item of colors) {
+      const swatch = document.createElement("button"); swatch.type = "button"; swatch.className = "editor-quick-swatch";
+      swatch.style.setProperty("--swatch", item.color); swatch.title = item.name; swatch.setAttribute("aria-label", item.name); swatch.dataset.color = item.key;
+      swatch.addEventListener("click", () => { const settings = loadSettings(); settings.accentTheme = item.key; saveSettings(settings); applySettings(settings); updatePalette(); });
+      palette.appendChild(swatch);
+    }
+    updatePalette(); controls.append(modeGroup, palette);
+
+    // Editor and rendered reading view
     this.editorWrap = document.createElement("div");
     this.editorWrap.className = "editor-wrap";
+    this.previewWrap = document.createElement("article");
+    this.previewWrap.className = "editor-preview hidden";
+    editBtn.addEventListener("click", () => { this.previewMode = false; this.editorWrap.classList.remove("hidden"); this.previewWrap.classList.add("hidden"); toolbar.classList.remove("hidden"); editBtn.classList.add("active"); previewBtn.classList.remove("active"); this.editor?.focus(); });
+    previewBtn.addEventListener("click", () => { this.previewMode = true; this.refreshPreview(); this.editorWrap.classList.add("hidden"); this.previewWrap.classList.remove("hidden"); toolbar.classList.add("hidden"); previewBtn.classList.add("active"); editBtn.classList.remove("active"); });
 
-    this.el.append(toolbar, this.editorWrap);
+    this.el.append(toolbar, controls, this.editorWrap, this.previewWrap);
 
     // Click anywhere in the editor wrap to focus
     this.editorWrap.addEventListener("click", (e) => {
@@ -302,12 +360,17 @@ export class EditorPane {
     return this.editor?.getContent() || "";
   }
 
+  private refreshPreview(): void {
+    this.previewWrap.innerHTML = renderMarkdownPreview(this.getContent());
+  }
+
   focus(): void {
     this.editor?.focus();
   }
 
   updateTags(tags: string[]): void {
     this.editor?.updateTags(tags);
+    if (this.previewMode) this.refreshPreview();
   }
 
   insertAtCursor(text: string): void {
