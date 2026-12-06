@@ -1,167 +1,63 @@
 import type { NotesDB } from "./storage/db";
 import type { ImageStore } from "./storage/images";
 
-const WELCOME_NOTE = `# Welcome to Jotter
+const WELCOME_NOTE = `# 欢迎使用 Jotter 中文版
 
-Your quick notepad — offline, private, and yours.
+这是一个只在当前浏览器中保存内容的私人笔记本。无需注册账号，也不会自动上传笔记。
 
-## Text formatting
+## 快速开始
 
-**Bold**, *italic*, ~~strikethrough~~, \`inline code\`, ==highlighted==, ^superscript^, ~subscript~
+- 在左侧点击「新建笔记」即可开始记录
+- 输入内容会自动保存到本机浏览器
+- 使用左侧搜索框查找笔记
+- 点击右侧回形针图标管理图片和附件
 
-## Lists
+## Markdown 格式示例
 
-- Drag-drop files onto the editor
-- Paste images from your clipboard
-- Search notes with Cmd/Ctrl + Shift + F
-  - Nested lists work too
-    - As deep as you need
+**粗体**、*斜体*、~~删除线~~、`行内代码`、==高亮==
 
-1. Ordered lists
-2. Also supported
-3. With automatic numbering
+### 清单
 
-## Checklists
+- [x] 打开笔记本
+- [x] 阅读使用说明
+- [ ] 创建第一篇笔记
 
-- [x] Open Jotter
-- [x] Read this welcome note
-- [ ] Create your first note
-- [ ] Try pasting an image
-- [ ] Explore the settings
+### 代码块
 
-## Code blocks
-
-\`\`\`javascript
-// Syntax highlighting with language labels and copy button
-function greet(name) {
-  const message = \`Hello, \${name}!\`;
-  console.log(message);
-  return message;
+```javascript
+function hello(name) {
+  return `你好，${name}！`;
 }
-\`\`\`
+```
 
-## Math (LaTeX)
+### 数学公式
 
-Inline math: $E = mc^2$ and $\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$
-
-Block math:
+行内公式：$E = mc^2$
 
 $$
 \\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}
 $$
 
-## Links & hashtags
+### 表格
 
-Visit [jotter.live](https://jotter.live) anytime. Organize notes with hashtags like #welcome and #getting-started — they autocomplete!
+| 快捷键 | 功能 |
+| --- | --- |
+| Ctrl + N | 新建笔记 |
+| Ctrl + Shift + F | 搜索笔记 |
+| Ctrl + Shift + E | 导出备份 |
+| Ctrl + B | 粗体 |
+| Ctrl + I | 斜体 |
 
-## Blockquotes & callouts
+## 主题与外观
 
-> A simple blockquote
+打开「设置」，可以选择七种柔和主题色，并调整侧边栏和附件面板的背景透明度。设置会保存在当前浏览器。
 
-> [!tip] Pro tip
-> Use callouts for notes, warnings, tips, and more.
+## 数据备份提醒
 
-> [!warning] Heads up
-> Your data is stored only in this browser. Export regularly!
+笔记和附件保存在本机浏览器的 IndexedDB 与 OPFS 中。若清除浏览器网站数据或浏览器配置文件损坏，可能导致笔记丢失。请定期使用「设置 → 数据 → 导出全部笔记」保存 ZIP 备份。
 
-## Emoji
+**重要：** 本中文版不启用 Google Drive 同步、账号登录或云端数据库。导出的 ZIP 文件请保存到 Windows 电脑中安全的位置。
 
-Type shortcodes: :wave: :rocket: :sparkles: :heart: :tada:
-
-## Footnotes
-
-Jotter uses IndexedDB[^1] and OPFS[^2] for storage.
-
-[^1]: IndexedDB is a browser-native database for structured data.
-[^2]: Origin Private File System — a fast, private file storage API.
-
-## Horizontal rule
-
----
-
-## Definition lists
-
-Jotter
-: A quick notepad that lives in your browser
-
-OPFS
-: Origin Private File System — stores files locally
-
-## Tables
-
-| Shortcut | Action |
-| -------- | ------ |
-| Cmd/Ctrl + N | New note |
-| Cmd/Ctrl + Shift + F | Search notes |
-| Cmd/Ctrl + Shift + E | Export workspace |
-| Cmd/Ctrl + B | Bold |
-| Cmd/Ctrl + I | Italic |
-| Cmd/Ctrl + F | Find in note |
-
-## Diagrams (Mermaid)
-
-\`\`\`mermaid
-graph LR
-  A[Open Jotter] --> B[Write notes]
-  B --> C{Need files?}
-  C -->|Yes| D[Drag & drop]
-  C -->|No| E[Keep writing]
-  D --> E
-  E --> F[Export anytime]
-\`\`\`
-
-A sequence diagram:
-
-\`\`\`mermaid
-sequenceDiagram
-  participant You
-  participant Jotter
-  participant Browser
-  You->>Jotter: Type a note
-  Jotter->>Browser: Save to IndexedDB
-  Browser-->>Jotter: Saved!
-  You->>Jotter: Paste an image
-  Jotter->>Browser: Store in OPFS
-  Browser-->>Jotter: Stored!
-\`\`\`
-
-## Files & images
-
-This note includes a sample image and file. Open the **Files** panel (paperclip icon) to see them. Click any file to insert it into a note.
-
-![sample image](jotter-file://welcome.png)
-
-[View sample file](jotter-file://readme.txt)
-
-## Google Drive sync
-
-Sync your notes across devices without creating an account:
-
-1. Open **Settings** (gear icon) > **Sync**
-2. Click **Connect Google Drive**
-3. Approve the Google consent screen
-4. Your notes, files, and settings sync directly to your Drive
-
-> [!tip] Your data stays yours
-> Sync goes directly from your browser to Google Drive. Jotter's servers never see your data.
-
-## More callout types
-
-> [!note] Note
-> Standard informational callout.
-
-> [!info] Info
-> Useful context or background.
-
-> [!important] Important
-> Don't miss this.
-
-> [!danger] Danger
-> Proceed with caution!
-
----
-
-*Delete this note anytime — it's yours to keep or toss. Happy jotting!*
 `;
 
 /** Create a small PNG image (blue gradient square with "J") */
